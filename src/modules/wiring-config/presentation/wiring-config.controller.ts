@@ -20,7 +20,7 @@ async function readConfig(): Promise<WiringConfigData> {
 export const wiringConfigController = {
     async getPublic(_req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
-            res.status(200).json({ config: await readConfig() });
+            res.status(200).json(await readConfig());
         } catch (error) {
             next(error);
         }
