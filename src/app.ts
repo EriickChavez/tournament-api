@@ -40,6 +40,10 @@ import { bracketRouter } from './modules/brackets/brackets.module.js';
 import { categoryClosureRouter } from './modules/category-closures/category-closures.module.js';
 import { competitionStateRouter } from './modules/competition-state/competition-state.module.js';
 import { tournamentImportRouter } from './modules/imports/imports.module.js';
+import {
+    adminWiringConfigRouter,
+    publicWiringConfigRouter,
+} from './modules/wiring-config/wiring-config.module.js';
 
 const app = express();
 
@@ -55,7 +59,7 @@ app.use(
         credentials: true,
     }),
 );
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
 // Fuera de la API versionada: infraestructura y archivos estáticos (sus URLs ya están guardadas en la base).
@@ -104,12 +108,14 @@ v1.use('/tournaments/:tournamentId/members', memberRouter);
 v1.use('/users', userLookupRouter);
 v1.use('/tournaments/:id/branding', brandingRouter);
 v1.use('/sponsors', publicAppSponsorRouter);
+v1.use('/wiring-config', publicWiringConfigRouter);
 
 // Tournament sponsors
 v1.use('/tournaments/:tournamentId/sponsors', tournamentSponsorRouter);
 
 v1.use('/superadmin', superAdminRouter);
 v1.use('/superadmin/app-sponsors', adminAppSponsorRouter);
+v1.use('/superadmin/wiring-config', adminWiringConfigRouter);
 
 app.use('/v1', v1);
 
